@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>골든 크런치 - 프리미엄 코리안 치킨</title>
+  <meta name="description" content="세상에서 가장 바삭한 순간, 골든 크런치. 특제 꿀과 마늘의 황금비율 코팅, 24시간 숙성 프리미엄 수제 치킨.">
+  
+  <!-- TailwindCSS CDN 로드 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "secondary-fixed-dim": "#ffba20",
+            "on-secondary-fixed": "#271900",
+            "surface-dim": "#121414",
+            "primary-fixed": "#ffdbd0",
+            "on-surface-variant": "#e6beb2",
+            "secondary": "#ffdb9d",
+            "outline": "#ad897e",
+            "on-primary-fixed": "#3a0b00",
+            "tertiary-fixed-dim": "#c8c6c5",
+            "tertiary-fixed": "#e5e2e1",
+            "surface-container-high": "#282a2b",
+            "on-primary": "#5e1700",
+            "surface-container": "#1e2020",
+            "error-container": "#93000a",
+            "on-error": "#690005",
+            "error": "#ffb4ab",
+            "surface-container-lowest": "#0c0f0f",
+            "secondary-container": "#feb700",
+            "on-tertiary-container": "#2a2a29",
+            "on-primary-container": "#521300",
+            "on-secondary": "#412d00",
+            "on-secondary-fixed-variant": "#5e4200",
+            "on-primary-fixed-variant": "#852400",
+            "on-surface": "#e2e2e2",
+            "tertiary-container": "#929090",
+            "primary": "#ffb59e",
+            "secondary-fixed": "#ffdea8",
+            "primary-fixed-dim": "#ffb59e",
+            "on-background": "#e2e2e2",
+            "on-tertiary": "#313030",
+            "on-tertiary-fixed": "#1c1b1b",
+            "surface-tint": "#ffb59e",
+            "on-tertiary-fixed-variant": "#474646",
+            "surface-bright": "#38393a",
+            "inverse-surface": "#e2e2e2",
+            "outline-variant": "#5c4037",
+            "tertiary": "#c8c6c5",
+            "surface-variant": "#333535",
+            "on-secondary-container": "#6b4b00",
+            "primary-container": "#ff571a",
+            "on-error-container": "#ffdad6",
+            "background": "#121414",
+            "inverse-on-surface": "#2f3131",
+            "inverse-primary": "#ae3200",
+            "surface": "#121414",
+            "surface-container-highest": "#333535",
+            "surface-container-low": "#1a1c1c"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "base": "8px",
+            "margin-mobile": "20px",
+            "section-gap-sm": "64px",
+            "section-gap-lg": "120px",
+            "gutter": "24px",
+            "container-max": "1280px"
+          },
+          fontFamily: {
+            "headline-sm": ["Syne"],
+            "label-bold": ["Hanken Grotesk"],
+            "display-lg-mobile": ["Syne"],
+            "body-md": ["Hanken Grotesk"],
+            "display-lg": ["Syne"],
+            "body-lg": ["Hanken Grotesk"],
+            "headline-md": ["Syne"]
+          },
+          fontSize: {
+            "headline-sm": ["24px", { "lineHeight": "1.2", "fontWeight": "700" }],
+            "label-bold": ["14px", { "lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "700" }],
+            "display-lg-mobile": ["40px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+            "display-lg": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+            "headline-md": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts & Material Symbols 로드 -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Hanken+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  
+  <!-- 커스텀 스타일시트 연동 -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-surface font-body-md text-on-surface antialiased bg-grain">
+
+  <!-- [1] 공통 헤더 네비게이션 바 (글래스모피즘 스티키) -->
+  <header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+    <div class="h-20 w-full max-w-container-max mx-auto px-margin-mobile lg:px-gutter flex items-center justify-between gap-gutter">
+      <!-- 브랜드 로고 및 이름 -->
+      <div class="flex items-center gap-4">
+        <img alt="Golden Crunch Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAieUXGabNwjPx4_Pb-Ix6cDuHdX5FEnL2Jf3l1b5JQxsBbEhufF3QLlS0YjpAGsZ8ezjsoli57DSWTYhtsT83zPCuJ3eCSBOkt5jF8rOkvyMgr1wvGkdmRA2l1j1-ooivyrv0ovG4pLwMwI-9NWolnSm0L5lPMpBGyHGjyQecOwDjZWL__hKM4UjsXU4zSPiDvgUxjsvGwdIeoqyhiJjpA6I_Q8o_GrN0geOEsMacwwkrVxwCR80MD">
+        <span class="font-headline-sm text-headline-sm tracking-tight text-on-surface whitespace-nowrap">골든 크런치</span>
+      </div>
+      
+      <!-- 네비게이션 메뉴 (데스크톱) -->
+      <nav class="hidden md:flex items-center gap-8">
+        <a class="font-label-bold text-label-bold text-primary font-bold transition-colors" data-path="home" href="#">Home</a>
+        <a class="font-label-bold text-label-bold text-on-surface-variant hover:text-secondary transition-colors" data-path="menu" href="#">Menu</a>
+        <a class="font-label-bold text-label-bold text-on-surface-variant hover:text-secondary transition-colors" data-path="reviews" href="#">Reviews</a>
+        <a class="font-label-bold text-label-bold text-on-surface-variant hover:text-secondary transition-colors" data-path="locations" href="#">Locations</a>
+      </nav>
+      
+      <!-- 유틸리티 메뉴 (로그인/회원가입, 주문 버튼, 장바구니, 모바일 토글) -->
+      <div class="flex items-center gap-6">
+        <a class="hidden lg:block px-6 py-3 bg-primary text-on-primary font-label-bold text-label-bold rounded-full btn-premium-glow" data-path="menu" href="#">ORDER NOW</a>
+        
+        <!-- 장바구니 토글 버튼 -->
+        <button id="cart-toggle-btn" class="relative w-10 h-10 rounded-full bg-surface-container flex items-center justify-center hover:bg-surface-container-high transition-colors">
+          <span class="material-symbols-outlined text-[20px] text-on-surface">shopping_cart</span>
+          <!-- 장바구니 배지 수량 -->
+          <span id="cart-badge" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-primary text-on-primary font-label-bold text-[10px] flex items-center justify-center shadow-md" style="display: none;">0</span>
+        </button>
+
+        <!-- 로그인/로그아웃 프로필 제어 영역 -->
+        <div class="flex items-center">
+          <!-- 비로그인 상태: 로그인 버튼 -->
+          <button id="login-toggle-btn" class="px-5 py-2.5 border border-primary text-primary hover:bg-primary hover:text-on-primary transition-all font-label-bold text-xs rounded-full">로그인</button>
+          
+          <!-- 로그인 상태: 프로필 정보 및 로그아웃 유도 버튼 -->
+          <button id="profile-toggle-btn" class="hidden w-10 h-10 rounded-full bg-primary flex items-center justify-center hover:scale-105 active:scale-95 transition-all text-on-primary" title="프로필">
+            <span class="material-symbols-outlined text-[18px]">person</span>
+          </button>
+        </div>
+
+        <!-- 모바일 햄버거 토글 -->
+        <button class="md:hidden text-on-surface" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+          <span class="material-symbols-outlined text-[28px]">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 모바일 메뉴 드롭다운 -->
+    <div id="mobile-menu" class="hidden md:hidden bg-surface-container border-b border-white/5 w-full absolute top-20 left-0 py-6 px-margin-mobile flex flex-col gap-4 animate-[fadeIn_0.3s_ease]">
+      <a class="font-label-bold text-primary font-bold block" data-path="home" href="#">Home</a>
+      <a class="font-label-bold text-on-surface-variant block" data-path="menu" href="#">Menu</a>
+      <a class="font-label-bold text-on-surface-variant block" data-path="reviews" href="#">Reviews</a>
+      <a class="font-label-bold text-on-surface-variant block" data-path="locations" href="#">Locations</a>
+    </div>
+  </header>
+
+  <!-- [2] 메인 레이아웃 영역 -->
+  <main class="w-full pt-20">
+
+    <!-- =========================================
+         [탭 1] 홈 화면 (Home)
+         ========================================= -->
+    <div id="home" class="tab-content active">
+      <!-- 1-1. 히어로 섹션 -->
+      <section class="relative w-full min-h-[85vh] flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 bg-cover bg-center w-full h-full" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBQ0rUDat8G2kQMFnRUIbqABquAGzkq39xBvoJ7ZjYEGsygvq6XyDU1XwKcFKPy7HUbscb-s-vX8Vm-V86zg08u4NdnK8IzJ1m8Lc-6qvUExb5aJulT46BLFKY37ffuljNFtdiGaki6vgh8TJQwpqOycRddxegEtmt0-mgJ0n-ArEOuUj6VTGuaQpTpaqJW5W1a5NWOad5yNEumrWjJ4g1bF1VIw178OUNWdKa6HoQGKdwlkPK_oFbz')"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/60 to-transparent mix-blend-multiply"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-surface/90 via-surface/40 to-transparent"></div>
+        
+        <div class="relative z-10 max-w-container-max mx-auto px-margin-mobile lg:px-gutter w-full -mt-20 pt-32 pb-section-gap-sm flex flex-col md:flex-row items-center md:items-end justify-between gap-12">
+          <div class="flex-1 flex flex-col gap-6 md:gap-8 max-w-3xl">
+            <div class="flex flex-col gap-2">
+              <span class="font-label-bold text-label-bold text-secondary uppercase tracking-widest pl-1 inline-block mb-2 before:content-[''] before:inline-block before:w-8 before:h-px before:bg-secondary before:mr-4 before:align-middle">The Gold Standard</span>
+              <h1 class="font-display-lg text-display-lg text-on-surface tracking-tighter leading-[1.05] drop-shadow-lg">
+                세상에서 가장 바삭한 순간,<br>
+                <span class="text-primary mix-blend-screen drop-shadow-[0_0_15px_rgba(255,181,158,0.4)]">골든 크런치</span>
+              </h1>
+            </div>
+            <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl drop-shadow-md">
+              특제 꿀과 마늘의 황금비율 코팅. 한 입 베어 무는 순간 시작되는 완벽한 크런치 사운드. 
+              프리미엄 코리안 치킨의 새로운 기준을 경험하세요.
+            </p>
+            <div class="flex flex-wrap items-center gap-4 mt-4">
+              <button data-path="menu" class="group relative px-8 py-4 bg-primary text-on-primary font-label-bold text-label-bold rounded-full overflow-hidden btn-premium-glow">
+                <span class="relative z-10 flex items-center gap-2">
+                  지금 주문하기
+                  <span class="material-symbols-outlined text-[20px] transition-transform group-hover:translate-x-1">arrow_forward</span>
+                </span>
+                <div class="absolute inset-0 bg-secondary-container transform scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100 z-0"></div>
+              </button>
+              <button data-path="locations" class="px-8 py-4 bg-surface/50 backdrop-blur-md text-on-surface font-label-bold text-label-bold rounded-full hover:bg-surface-container transition-colors shadow-lg">
+                매장 찾기
+              </button>
+            </div>
+          </div>
+          <div class="hidden lg:block w-32 h-32 relative mix-blend-screen opacity-60">
+            <svg class="w-full h-full text-secondary animate-[spin_20s_linear_infinite]" viewBox="0 0 100 100">
+              <path d="M43.7,-71.4C55.4,-64.1,62.8,-49,69.5,-34.5C76.2,-20,82.2,-6.1,80.1,6.5C78,19.1,67.8,30.3,58.3,40.6C48.8,50.9,40.1,60.2,28.8,65.3C17.5,70.4,3.6,71.3,-9.4,68.7C-22.4,66.1,-34.5,60,-45.1,51.3C-55.7,42.6,-64.8,31.3,-70.7,18.3C-76.6,5.3,-79.3,-9.4,-75.4,-22.4C-71.5,-35.4,-61,-46.8,-48.5,-53.8C-36,-60.8,-21.5,-63.5,-6,-62.5C9.5,-61.5,25,-56.9,43.7,-71.4Z" fill="currentColor" transform="translate(50 50) scale(0.9)"></path>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1-2. 스페셜 이벤트 섹션 (Bento Grid) -->
+      <section class="w-full py-section-gap-lg bg-surface relative z-20 reveal-on-scroll">
+        <div class="max-w-container-max mx-auto px-margin-mobile lg:px-gutter">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+            <div>
+              <h2 class="font-headline-md text-headline-md text-on-surface mb-2"><span class="text-primary">G</span>olden Events</h2>
+              <p class="font-body-md text-body-md text-on-surface-variant">오직 지금만 만날 수 있는 특별한 혜택</p>
+            </div>
+          </div>
+          
+          <div class="grid grid-cols-1 md:grid-cols-3 md:grid-rows-2 gap-6 h-auto md:h-[600px]">
+            <!-- 주말 이벤트 카드 -->
+            <div class="group relative md:col-span-1 md:row-span-2 rounded-2xl overflow-hidden bg-surface-container-high shadow-xl cursor-pointer isolate">
+              <div class="absolute inset-0 bg-cover bg-center w-full h-full transition-transform duration-700 group-hover:scale-105 z-[-1]" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAdnQYg39bQ_kYnq10uQzmRRRU1671SGPuF5P2Am-cRcY4ACLgd9poF3V2ywYyKyVimrwe4Xr9LFAa7R7ySj4eT3yHG5YbPyy47iGQ_ywlpFavY9V4Ghjos5e1K8s0SXB20GzFdr6WKBrj-8UHiG4v13kg1oTa5NbI56WF_7CusLBkQihTkXwxeroZst93zegKwPzR5Gi3r33Bpb5UM4euccPQZYKKG310ouEUbO3pQFj_Z4mpCoeqs')"></div>
+              <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/40 to-transparent z-[-1]"></div>
+              <div class="absolute top-6 left-6 z-10">
+                <span class="inline-flex items-center px-3 py-1 bg-secondary text-on-secondary font-label-bold text-label-bold rounded-full text-xs">WEEKEND</span>
+              </div>
+              <div class="absolute bottom-0 left-0 w-full p-8 flex flex-col gap-3">
+                <h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">주말엔 치맥 골든 아워</h3>
+                <p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">금/토/일 오후 8시 이후 방문 시, 수제 생맥주 무제한 50% 할인. 완벽한 주말의 마무리를 위해.</p>
+              </div>
+            </div>
+
+            <!-- 신메뉴 출시 카드 -->
+            <div class="group relative md:col-span-2 md:row-span-1 rounded-2xl overflow-hidden bg-surface-container shadow-xl cursor-pointer isolate flex flex-col sm:flex-row">
+              <div class="w-full sm:w-2/5 h-48 sm:h-full relative overflow-hidden shrink-0">
+                <div class="absolute inset-0 bg-cover bg-center w-full h-full transition-transform duration-700 group-hover:scale-110" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAiLeLn-3CY4WbFK05hLjseD4DfPsjEHUnP_OoAV39y1B8od1u2oGFzSVGhFdNapatZuOI9YzMornW0cRBO-9HfxrvS9g1fQ-QH64onYJ-2FMgy2fLVcHM5IJCHP5dLQtoqeFlp1KoCoZ6sPrn1SjxR8qlf1xzKglecl8fc-j8yBaVPGS5pLGRLOMKn-uLdUmc98db5z_1wgQCBP9soR88ySZrifCN6Ow2FOukerAOIbISSEujPExa-')"></div>
+              </div>
+              <div class="flex-1 p-8 flex flex-col justify-center gap-4 bg-surface-container/90 sm:bg-transparent sm:bg-gradient-to-r sm:from-surface-container-high sm:to-surface-container-low backdrop-blur-sm sm:backdrop-blur-none relative z-10">
+                <div>
+                  <span class="inline-flex items-center px-3 py-1 bg-primary/20 text-primary font-label-bold text-label-bold rounded-full text-xs mb-3">NEW ARRIVAL</span>
+                  <h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">레드 파이어 크런치 1+1</h3>
+                </div>
+                <p class="font-body-md text-body-md text-on-surface-variant">신메뉴 출시 기념. 매운맛의 새로운 기준 '레드 파이어' 주문 시 오리지널 하프팩 증정.</p>
+              </div>
+            </div>
+
+            <!-- 평일 런치 할인 카드 -->
+            <div class="group relative md:col-span-1 md:row-span-1 rounded-2xl overflow-hidden bg-surface-container-highest shadow-xl cursor-pointer flex flex-col justify-between p-8 isolate">
+              <div class="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent z-[-1]"></div>
+              <div>
+                <div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center mb-6 shadow-md text-primary">
+                  <span class="material-symbols-outlined text-[24px]">restaurant_menu</span>
+                </div>
+                <h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors mb-2">평일 런치 타임 특별가</h3>
+                <p class="font-body-md text-body-md text-on-surface-variant">오전 11시 - 오후 2시. 런치 전용 1인 세트 메뉴 20% 할인.</p>
+              </div>
+              <div class="mt-8 flex justify-end">
+                <div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface group-hover:bg-primary group-hover:text-on-primary transition-colors">
+                  <span class="material-symbols-outlined text-[20px]">arrow_outward</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 멤버십 가입 카드 -->
+            <div class="group relative md:col-span-1 md:row-span-1 rounded-2xl overflow-hidden bg-surface-container shadow-xl cursor-pointer p-8 flex flex-col justify-center items-center text-center isolate">
+              <div class="absolute inset-0 bg-cover bg-center w-full h-full opacity-20 transition-transform duration-1000 group-hover:rotate-3 z-[-1]" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC87FtYkSEz7XBTr2pRBrEzssLevAmeuq5UevToPTdYyxIEFbXonT5zaZZwCjA2Z2u2kTaejf1QebeMjtE9bHTy-zdiRFvo0BeLuUyXDe12dY9IRrFFOwpVkE2mhNLBDDdjefD2gY7rpJ2yHeCju9K4t3Mdatk91AJCf8QnyncjBzNa6Lbj0ZSDSSXQbbBhYsJPxCto7-oRVARreM2d_1Pl2vrWRBubprAu8p-lM6cGQb7Ny3tqRpGp')"></div>
+              <div class="absolute inset-0 bg-surface-container/80 z-[-1]"></div>
+              <h3 class="font-headline-sm text-headline-sm text-on-surface mb-4">골든 멤버십 가입</h3>
+              <p class="font-body-md text-body-md text-on-surface-variant mb-6">첫 가입 시 5,000원 웰컴 쿠폰 즉시 지급 및 결제 금액의 5% 적립.</p>
+              <button class="px-6 py-2 border-2 border-secondary text-secondary font-label-bold text-label-bold rounded-full group-hover:bg-secondary group-hover:text-on-secondary transition-colors">가입하기</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1-3. 시그니처 대표 메뉴 쇼케이스 (JavaScript 동적 렌더링 대상) -->
+      <section class="w-full py-section-gap-lg bg-surface-container-lowest relative z-10 reveal-on-scroll">
+        <div class="max-w-container-max mx-auto px-margin-mobile lg:px-gutter">
+          <div class="flex flex-col items-center text-center mb-16">
+            <span class="font-label-bold text-label-bold text-secondary uppercase tracking-widest mb-4">Signature Lineup</span>
+            <h2 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-6">
+              마스터피스 <span class="text-primary italic">컬렉션</span>
+            </h2>
+            <div class="w-16 h-1 bg-secondary/50 rounded-full"></div>
+          </div>
+
+          <!-- 동적 바인딩을 위해 뼈대 컨테이너 구성 -->
+          <div class="flex overflow-x-auto snap-x snap-mandatory hide-scrollbar md:grid md:grid-cols-3 gap-6 md:gap-8 pb-8 -mx-margin-mobile px-margin-mobile md:mx-0 md:px-0">
+            <!-- app.js 가 로드되면서 여기에 동적으로 시그니처 카드가 삽입됩니다. -->
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================================
+         [탭 2] 메뉴판 화면 (Menu)
+         ========================================= -->
+    <div id="menu" class="tab-content">
+      <section class="w-full py-section-gap-lg bg-surface relative z-10">
+        <div class="max-w-container-max mx-auto px-margin-mobile lg:px-gutter">
+          
+          <!-- 헤더 제목 -->
+          <div class="flex flex-col items-center text-center mb-16">
+            <span class="font-label-bold text-label-bold text-secondary uppercase tracking-widest mb-4">CRISP & EMBER MENU</span>
+            <h2 class="font-headline-md text-4xl text-on-surface">골든 크런치 전체 메뉴</h2>
+            <div class="w-12 h-1 bg-primary mt-4 rounded-full"></div>
+          </div>
+
+          <!-- 메뉴판 컨테이너 (JavaScript 동적 렌더링 대상) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- app.js 가 로드되면서 상품 데이터가 바인딩됩니다. -->
+          </div>
+
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================================
+         [탭 3] 고객 후기 화면 (Reviews)
+         ========================================= -->
+    <div id="reviews" class="tab-content">
+      <section class="w-full py-section-gap-lg bg-surface relative z-10">
+        <div class="max-w-container-max mx-auto px-margin-mobile lg:px-gutter">
+          
+          <!-- 상단 텍스트 및 요약 통계 정보 -->
+          <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-8 mb-16 border-b border-white/5 pb-12">
+            <div>
+              <span class="font-label-bold text-label-bold text-secondary uppercase tracking-widest mb-4 block">REAL VOICE</span>
+              <h2 class="font-headline-md text-4xl text-on-surface mb-2">고객 리얼 후기</h2>
+              <p id="review-stats-count" class="font-body-md text-body-md text-on-surface-variant">불러오는 중...</p>
+            </div>
+            
+            <!-- 평균 평점 대시보드 -->
+            <div class="flex items-center gap-6 bg-surface-container px-8 py-6 rounded-2xl border border-white/5">
+              <div class="text-center">
+                <span id="review-stats-avg" class="font-headline-md text-5xl text-primary font-bold">4.8</span>
+                <p class="font-body-md text-xs text-on-surface-variant mt-1">평균 평점</p>
+              </div>
+              <div class="h-12 w-px bg-white/10"></div>
+              <div class="star-rating flex flex-col gap-1">
+                <div class="flex text-secondary">
+                  <span class="material-symbols-outlined fill text-[20px]">star</span>
+                  <span class="material-symbols-outlined fill text-[20px]">star</span>
+                  <span class="material-symbols-outlined fill text-[20px]">star</span>
+                  <span class="material-symbols-outlined fill text-[20px]">star</span>
+                  <span class="material-symbols-outlined fill text-[20px]">star</span>
+                </div>
+                <p class="font-body-md text-xs text-on-surface-variant">100% 고객 만족도 목표</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 평점 필터 및 신규 후기 쓰기 토글 버튼 -->
+          <div class="flex flex-wrap justify-between items-center gap-6 mb-12">
+            <!-- 필터 버튼 영역 -->
+            <div class="flex flex-wrap gap-3">
+              <button class="review-filter-btn px-6 py-2 rounded-full bg-primary text-on-primary font-label-bold text-xs transition-colors" data-rating="all">전체보기</button>
+              <button class="review-filter-btn px-6 py-2 rounded-full bg-surface-container text-on-surface font-label-bold text-xs hover:bg-surface-container-high transition-colors" data-rating="5">5점 후기</button>
+              <button class="review-filter-btn px-6 py-2 rounded-full bg-surface-container text-on-surface font-label-bold text-xs hover:bg-surface-container-high transition-colors" data-rating="4">4점 후기</button>
+            </div>
+            
+            <!-- 후기 작성 이동 유도 버튼 -->
+            <a href="#write-review-section" class="px-6 py-3 bg-secondary text-on-secondary font-label-bold text-xs rounded-full hover:bg-secondary-container transition-all">후기 남기기</a>
+          </div>
+
+          <!-- 리뷰 카드 그리드 컨테이너 -->
+          <div id="reviews-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-24">
+            <!-- 자바스크립트(app.js)를 통해 동적으로 카드가 바인딩됩니다. -->
+          </div>
+
+          <!-- 신규 후기 등록 폼 섹션 -->
+          <div id="write-review-section" class="max-w-2xl mx-auto bg-surface-container p-8 rounded-2xl border border-white/5 reveal-on-scroll">
+            <h3 class="font-headline-sm text-2xl text-on-surface mb-2">골든 크런치 경험을 들려주세요</h3>
+            <p class="font-body-md text-sm text-on-surface-variant mb-8">고객님의 소중한 한 줄이 브랜드 발전에 큰 힘이 됩니다.</p>
+
+            <form id="review-form" class="flex flex-col gap-6">
+              <!-- 평점 선택 영역 -->
+              <div>
+                <label class="font-label-bold text-xs uppercase tracking-wider text-primary mb-3 block">평점 선택</label>
+                <div id="form-stars" class="star-rating flex items-center gap-2 cursor-pointer text-secondary">
+                  <span class="material-symbols-outlined star fill text-[32px]">star</span>
+                  <span class="material-symbols-outlined star fill text-[32px]">star</span>
+                  <span class="material-symbols-outlined star fill text-[32px]">star</span>
+                  <span class="material-symbols-outlined star fill text-[32px]">star</span>
+                  <span class="material-symbols-outlined star fill text-[32px]">star</span>
+                </div>
+                <input type="hidden" id="review-rating" value="5">
+              </div>
+
+              <!-- 이름 입력 -->
+              <div class="flex flex-col gap-2">
+                <label for="reviewer-name" class="font-label-bold text-xs uppercase tracking-wider text-primary">이름 (닉네임)</label>
+                <input type="text" id="reviewer-name" class="input-premium" placeholder="홍길동" required>
+              </div>
+
+              <!-- 후기 본문 입력 -->
+              <div class="flex flex-col gap-2">
+                <label for="reviewer-comment" class="font-label-bold text-xs uppercase tracking-wider text-primary">후기 내용</label>
+                <textarea id="reviewer-comment" rows="4" class="input-premium resize-none" placeholder="치킨의 맛, 바삭함, 소스 풍미 등에 대한 의견을 작성해 주세요." required></textarea>
+              </div>
+
+              <!-- 등록 버튼 -->
+              <button type="submit" class="w-full py-4 bg-primary text-on-primary font-label-bold text-sm rounded-lg btn-premium-glow">리뷰 등록하기</button>
+            </form>
+          </div>
+
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================================
+         [탭 4] 매장 위치 화면 (Locations)
+         ========================================= -->
+    <div id="locations" class="tab-content">
+      <section class="w-full py-section-gap-lg bg-surface relative z-10">
+        <div class="max-w-container-max mx-auto px-margin-mobile lg:px-gutter">
+          
+          <!-- 타이틀 -->
+          <div class="flex flex-col items-center text-center mb-16">
+            <span class="font-label-bold text-label-bold text-secondary uppercase tracking-widest mb-4">OUR PLACE</span>
+            <h2 class="font-headline-md text-4xl text-on-surface">매장 안내 및 오시는 길</h2>
+            <div class="w-12 h-1 bg-primary mt-4 rounded-full"></div>
+          </div>
+
+          <!-- 정보 + 지도 목업 -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- 왼쪽: 매장 상세 정보 설명 -->
+            <div class="lg:col-span-5 flex flex-col gap-8">
+              <div>
+                <h3 class="font-headline-sm text-2xl text-on-surface mb-4">골든 크런치 강남본점</h3>
+                <p class="font-body-lg text-on-surface-variant leading-relaxed">
+                  도시의 세련됨과 길거리 음식의 에너지를 잇는 플래그십 매장입니다. 
+                  모던하고 아늑한 분위기의 다크 인테리어에서 갓 튀겨낸 바삭한 골든 크런치를 시원한 수제 생맥주와 함께 즐겨보세요.
+                </p>
+              </div>
+
+              <!-- 상세 운영/정보 리스트 -->
+              <div class="flex flex-col gap-4 border-t border-white/5 pt-6">
+                <div class="flex gap-4 items-start">
+                  <span class="material-symbols-outlined text-primary text-[24px]">location_on</span>
+                  <div>
+                    <h4 class="font-label-bold text-sm text-on-surface">주소</h4>
+                    <p class="font-body-md text-sm text-on-surface-variant mt-1">서울시 강남구 테헤란로 123 골든타워 1층</p>
+                  </div>
+                </div>
+                
+                <div class="flex gap-4 items-start">
+                  <span class="material-symbols-outlined text-primary text-[24px]">schedule</span>
+                  <div>
+                    <h4 class="font-label-bold text-sm text-on-surface">영업시간</h4>
+                    <p class="font-body-md text-sm text-on-surface-variant mt-1">
+                      월 ~ 목: 11:00 AM - 10:00 PM<br>
+                      금 ~ 토: 11:00 AM - 11:00 PM<br>
+                      일요일: 12:00 PM - 09:00 PM
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex gap-4 items-start">
+                  <span class="material-symbols-outlined text-primary text-[24px]">call</span>
+                  <div>
+                    <h4 class="font-label-bold text-sm text-on-surface">예약 및 주문 문의</h4>
+                    <p class="font-body-md text-sm text-on-surface-variant mt-1">02-555-4321</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 오른쪽: 고급 지도 그래픽 목업 -->
+            <div class="lg:col-span-7 w-full h-[450px] rounded-2xl overflow-hidden relative shadow-2xl border border-white/5 group">
+              <!-- 지도 백그라운드 어두운 감성 이미지 -->
+              <div class="absolute inset-0 bg-cover bg-center transition-transform duration-[1000ms] group-hover:scale-105" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAdnQYg39bQ_kYnq10uQzmRRRU1671SGPuF5P2Am-cRcY4ACLgd9poF3V2ywYyKyVimrwe4Xr9LFAa7R7ySj4eT3yHG5YbPyy47iGQ_ywlpFavY9V4Ghjos5e1K8s0SXB20GzFdr6WKBrj-8UHiG4v13kg1oTa5NbI56WF_7CusLBkQihTkXwxeroZst93zegKwPzR5Gi3r33Bpb5UM4euccPQZYKKG310ouEUbO3pQFj_Z4mpCoeqs')"></div>
+              <div class="absolute inset-0 bg-slate-950/80 mix-blend-multiply"></div>
+              <!-- 임의의 다크맵 UI 레이아웃 겹치기 -->
+              <div class="absolute inset-0 flex items-center justify-center">
+                <div class="bg-surface-container/90 backdrop-blur-md px-8 py-6 rounded-2xl border border-white/10 text-center max-w-sm shadow-2xl animate-pulse">
+                  <span class="material-symbols-outlined text-primary text-[40px] mb-3">pin_drop</span>
+                  <h4 class="font-headline-sm text-lg text-on-surface mb-1">골든 크런치 강남본점</h4>
+                  <p class="font-body-md text-xs text-on-surface-variant">강남역 12번 출구 도보 3분</p>
+                  <button class="mt-4 px-6 py-2 bg-primary text-on-primary font-label-bold text-xs rounded-full hover:bg-secondary-container transition-colors">네이버 지도로 보기</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================================
+         [추가] [탭 5] 관리자 상품등록 대시보드 (Admin)
+         ========================================= -->
+    <div id="admin" class="tab-content">
+      <section class="w-full py-section-gap-lg bg-surface relative z-10">
+        <div class="max-w-container-max mx-auto px-margin-mobile lg:px-gutter">
+          
+          <!-- 상단 대시보드 타이틀 -->
+          <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-16 border-b border-white/5 pb-12">
+            <div>
+              <span class="font-label-bold text-label-bold text-secondary uppercase tracking-widest mb-4 block">CONTROL CENTER</span>
+              <h2 class="font-headline-md text-4xl text-on-surface">관리자 대시보드</h2>
+              <p class="font-body-md text-sm text-on-surface-variant mt-2">새 메뉴 상품을 등록하고 판매 목록을 제어할 수 있습니다.</p>
+            </div>
+            <div class="bg-primary/10 border border-primary/20 rounded-xl px-5 py-3 flex items-center gap-3">
+              <span class="material-symbols-outlined text-primary">security</span>
+              <span class="font-label-bold text-xs text-primary">최고 관리자 모드 활성화</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            <!-- 왼쪽: 신규 상품 등록 폼 -->
+            <div class="lg:col-span-5 bg-surface-container p-8 rounded-2xl border border-white/5 h-fit">
+              <div class="flex items-center gap-3 mb-6">
+                <span class="material-symbols-outlined text-secondary text-[24px]">add_circle</span>
+                <h3 class="font-headline-sm text-2xl text-on-surface">신규 상품 등록</h3>
+              </div>
+
+              <form id="admin-add-product-form" class="flex flex-col gap-5">
+                <!-- 상품명 -->
+                <div class="flex flex-col gap-2">
+                  <label for="prod-name" class="font-label-bold text-xs uppercase tracking-wider text-primary">상품명</label>
+                  <input type="text" id="prod-name" class="input-premium" placeholder="골든 뿌링 치즈치킨" required>
+                </div>
+
+                <!-- 가격 -->
+                <div class="flex flex-col gap-2">
+                  <label for="prod-price" class="font-label-bold text-xs uppercase tracking-wider text-primary">판매 가격 (원)</label>
+                  <input type="number" id="prod-price" class="input-premium" placeholder="25000" min="0" required>
+                </div>
+
+                <!-- 이미지 URL -->
+                <div class="flex flex-col gap-2">
+                  <label for="prod-img" class="font-label-bold text-xs uppercase tracking-wider text-primary">이미지 URL</label>
+                  <input type="url" id="prod-img" class="input-premium" value="https://lh3.googleusercontent.com/aida-public/AB6AXuBQ0rUDat8G2kQMFnRUIbqABquAGzkq39xBvoJ7ZjYEGsygvq6XyDU1XwKcFKPy7HUbscb-s-vX8Vm-V86zg08u4NdnK8IzJ1m8Lc-6qvUExb5aJulT46BLFKY37ffuljNFtdiGaki6vgh8TJQwpqOycRddxegEtmt0-mgJ0n-ArEOuUj6VTGuaQpTpaqJW5W1a5NWOad5yNEumrWjJ4g1bF1VIw178OUNWdKa6HoQGKdwlkPK_oFbz" placeholder="http://example.com/image.jpg" required>
+                </div>
+
+                <!-- 상품 설명 -->
+                <div class="flex flex-col gap-2">
+                  <label for="prod-desc" class="font-label-bold text-xs uppercase tracking-wider text-primary">상품 설명</label>
+                  <textarea id="prod-desc" rows="3" class="input-premium resize-none" placeholder="바삭한 후라이드에 단짠 매콤 치즈파우더를 뿌려 중독적인 신메뉴 치킨." required></textarea>
+                </div>
+
+                <!-- 시그니처 지정 체크박스 -->
+                <div class="flex items-center gap-3 py-2">
+                  <input type="checkbox" id="prod-signature" class="w-5 h-5 rounded accent-primary bg-surface border-white/10 cursor-pointer">
+                  <label for="prod-signature" class="font-label-bold text-sm text-on-surface cursor-pointer select-none">시그니처 컬렉션으로 지정 (홈 화면 노출)</label>
+                </div>
+
+                <!-- 등록 전송 버튼 -->
+                <button type="submit" class="w-full py-4 bg-primary text-on-primary font-label-bold text-sm rounded-lg btn-premium-glow mt-2">새 상품 추가 등록</button>
+              </form>
+            </div>
+
+            <!-- 오른쪽: 등록된 전체 상품 리스트 테이블 -->
+            <div class="lg:col-span-7 flex flex-col gap-6">
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-secondary text-[24px]">view_list</span>
+                <h3 class="font-headline-sm text-2xl text-on-surface">현재 등록된 상품</h3>
+              </div>
+
+              <!-- 반응형 가로 스크롤 테이블 래퍼 -->
+              <div class="overflow-x-auto w-full">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th class="w-12 text-center">번호</th>
+                      <th>상품 정보</th>
+                      <th class="w-24">가격</th>
+                      <th>설명</th>
+                      <th class="w-20 text-center">구분</th>
+                      <th class="w-20 text-center">동작</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-products-tbody">
+                    <!-- app.js 에 의해 현재 전체 제품 목록이 로딩됩니다. -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- [3] 공통 푸터 -->
+  <footer class="w-full bg-surface-container-lowest pt-section-gap-lg pb-section-gap-sm border-t border-white/5">
+    <div class="max-w-container-max mx-auto px-margin-mobile lg:px-gutter grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center gap-4">
+          <img alt="Golden Crunch Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAieUXGabNwjPx4_Pb-Ix6cDuHdX5FEnL2Jf3l1b5JQxsBbEhufF3QLlS0YjpAGsZ8ezjsoli57DSWTYhtsT83zPCuJ3eCSBOkt5jF8rOkvyMgr1wvGkdmRA2l1j1-ooivyrv0ovG4pLwMwI-9NWolnSm0L5lPMpBGyHGjyQecOwDjZWL__hKM4UjsXU4zSPiDvgUxjsvGwdIeoqyhiJjpA6I_Q8o_GrN0geOEsMacwwkrVxwCR80MD">
+          <span class="font-headline-sm text-headline-sm text-on-surface">GOLDEN CRUNCH</span>
+        </div>
+        <p class="font-body-md text-body-md text-on-surface-variant max-w-xs">The gold standard of Korean street food. Crunchy, glazed, and unforgettable.</p>
+        <div class="flex gap-4">
+          <a class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface hover:bg-primary hover:text-on-primary transition-all" href="#"><span class="material-symbols-outlined">share</span></a>
+          <a class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface hover:bg-primary hover:text-on-primary transition-all" href="#"><span class="material-symbols-outlined">alternate_email</span></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-label-bold text-label-bold text-primary uppercase mb-6">Quick Links</h4>
+        <ul class="flex flex-col gap-3 font-body-md text-body-md text-on-surface-variant">
+          <li><a href="#" data-path="home" class="hover:text-primary transition-colors">Home</a></li>
+          <li><a href="#" data-path="menu" class="hover:text-primary transition-colors">Menu</a></li>
+          <li><a href="#" data-path="reviews" class="hover:text-primary transition-colors">Reviews</a></li>
+          <li><a href="#" data-path="locations" class="hover:text-primary transition-colors">Locations</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-label-bold text-label-bold text-primary uppercase mb-6">Contact</h4>
+        <ul class="flex flex-col gap-3 font-body-md text-body-md text-on-surface-variant">
+          <li>서울시 강남구 테헤란로 123</li>
+          <li>+82 (02) 555-4321</li>
+          <li>hello@goldencrunch.com</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-label-bold text-label-bold text-primary uppercase mb-6">Newsletter</h4>
+        <p class="font-body-md text-body-md text-on-surface-variant mb-4">이벤트 소식 및 쿠폰을 이메일로 받아보세요.</p>
+        <div class="flex gap-2 p-1 bg-surface-container rounded-lg border border-white/5">
+          <input class="bg-transparent border-none flex-1 px-3 text-on-surface outline-none font-body-md text-body-md" placeholder="이메일 주소" type="email">
+          <button class="bg-primary text-on-primary p-2 rounded-lg hover:bg-secondary-container transition-colors"><span class="material-symbols-outlined">send</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="max-w-container-max mx-auto px-margin-mobile lg:px-gutter mt-section-gap-sm pt-base border-t border-white/5 text-center text-on-tertiary-fixed-variant font-body-md text-body-md">
+      © 2026 Golden Crunch. Authenticity in every bite.
+    </div>
+  </footer>
+
+  <!-- [4] 장바구니 오버레이 & 드로어 컴포넌트 -->
+  <div id="cart-overlay" class="cart-overlay"></div>
+  <div id="cart-drawer" class="cart-drawer p-6">
+    <div class="flex items-center justify-between border-b border-white/5 pb-4 mb-6">
+      <div class="flex items-center gap-3">
+        <span class="material-symbols-outlined text-primary text-[24px]">shopping_bag</span>
+        <h3 class="font-headline-sm text-xl text-on-surface">장바구니</h3>
+      </div>
+      <button id="cart-close-btn" class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center hover:bg-surface-container-high transition-colors text-on-surface">
+        <span class="material-symbols-outlined text-[20px]">close</span>
+      </button>
+    </div>
+    
+    <!-- 장바구니 아이템 컨테이너 (실시간 렌더링) -->
+    <div id="cart-items-container" class="flex-1 overflow-y-auto pr-1">
+      <!-- app.js에 의해 채워집니다. -->
+    </div>
+
+    <!-- 결제 및 합계 요약 영역 -->
+    <div class="border-t border-white/5 pt-6 mt-6">
+      <div class="flex items-center justify-between mb-6">
+        <span class="font-body-lg text-on-surface-variant">총 결제금액</span>
+        <span id="cart-total-price" class="font-headline-sm text-2xl text-primary font-bold">₩0</span>
+      </div>
+      <button id="checkout-btn" class="w-full py-4 bg-primary text-on-primary font-label-bold text-sm rounded-lg btn-premium-glow">주문하기</button>
+    </div>
+  </div>
+
+  <!-- [추가 5] 로그인 & 회원가입 글래스모피즘 모달창 -->
+  <div id="login-modal-overlay" class="modal-overlay">
+    <div class="modal-container p-8 flex flex-col gap-6">
+      <!-- 모달 상단 헤더 (탭 스위치 및 닫기) -->
+      <div class="flex justify-between items-center border-b border-white/5 pb-4">
+        <div class="flex gap-4">
+          <button class="auth-form-tab pb-2 border-b-2 border-primary text-primary font-label-bold text-sm" data-mode="login">로그인</button>
+          <button class="auth-form-tab pb-2 border-b-2 border-transparent text-on-surface-variant font-label-bold text-sm" data-mode="signup">회원가입</button>
+        </div>
+        <button id="modal-close-btn" class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-container-high transition-colors">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+
+      <!-- A. 일반 로그인 폼 영역 -->
+      <div id="login-form-area" class="flex flex-col gap-5">
+        <form id="login-form" class="flex flex-col gap-4">
+          <div class="flex flex-col gap-2">
+            <label for="login-email" class="font-label-bold text-xs text-primary uppercase">이메일 주소</label>
+            <input type="email" id="login-email" class="input-premium" placeholder="name@domain.com" required>
+          </div>
+          <div class="flex flex-col gap-2">
+            <label for="login-password" class="font-label-bold text-xs text-primary uppercase">비밀번호</label>
+            <input type="password" id="login-password" class="input-premium" placeholder="••••••••" required>
+          </div>
+          <button type="submit" class="w-full py-4 bg-primary text-on-primary font-label-bold text-sm rounded-lg btn-premium-glow mt-2">이메일 로그인</button>
+        </form>
+      </div>
+
+      <!-- B. 일반 회원가입 폼 영역 -->
+      <div id="signup-form-area" class="hidden flex flex-col gap-5">
+        <form id="signup-form" class="flex flex-col gap-4">
+          <div class="flex flex-col gap-2">
+            <label for="signup-name" class="font-label-bold text-xs text-primary uppercase">이름 (닉네임)</label>
+            <input type="text" id="signup-name" class="input-premium" placeholder="홍길동" required>
+          </div>
+          <div class="flex flex-col gap-2">
+            <label for="signup-email" class="font-label-bold text-xs text-primary uppercase">이메일 주소</label>
+            <input type="email" id="signup-email" class="input-premium" placeholder="name@domain.com" required>
+          </div>
+          <div class="flex flex-col gap-2">
+            <label for="signup-password" class="font-label-bold text-xs text-primary uppercase">비밀번호</label>
+            <input type="password" id="signup-password" class="input-premium" placeholder="비밀번호 입력" required>
+          </div>
+          <button type="submit" class="w-full py-4 bg-primary text-on-primary font-label-bold text-sm rounded-lg btn-premium-glow mt-2">회원가입 완료</button>
+        </form>
+      </div>
+
+      <!-- 모달 구분 라인 -->
+      <div class="flex items-center justify-between gap-4 text-xs text-on-surface-variant/50">
+        <div class="h-px flex-1 bg-white/5"></div>
+        <span>또는</span>
+        <div class="h-px flex-1 bg-white/5"></div>
+      </div>
+
+      <!-- 구글 로그인 연동 버튼 -->
+      <button id="google-login-btn" class="btn-google-login">
+        <svg class="w-5 h-5" viewBox="0 0 24 24">
+          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"></path>
+          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"></path>
+          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22c-.62-.63-1.03-1.37-1.03-2.09c0-.72.41-1.46 1.03-2.09l-2.85 2.22z"></path>
+          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"></path>
+        </svg>
+        Google 계정으로 로그인
+      </button>
+    </div>
+  </div>
+
+  <!-- [추가 6] 구글 계정 선택 팝업 시뮬레이터 모달 -->
+  <div id="google-sim-modal" class="hidden fixed inset-0 z-[250] items-center justify-center bg-black/80 backdrop-blur-md">
+    <div class="modal-container max-w-sm google-sim-popup p-6 flex flex-col gap-6 text-center">
+      <div class="flex justify-between items-center border-b border-white/5 pb-3">
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"></path>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"></path>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22c-.62-.63-1.03-1.37-1.03-2.09c0-.72.41-1.46 1.03-2.09l-2.85 2.22z"></path>
+            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"></path>
+          </svg>
+          <span class="font-label-bold text-sm text-on-surface">Google로 로그인</span>
+        </div>
+        <button id="google-sim-close" class="text-on-surface hover:text-primary">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <div>
+        <h4 class="font-headline-sm text-lg text-on-surface mb-2">계정 선택</h4>
+        <p class="font-body-md text-xs text-on-surface-variant">골든 크런치 서비스 로그인으로 계속 진행합니다.</p>
+      </div>
+
+      <!-- 계정 선택 리스트 -->
+      <ul id="google-account-list" class="flex flex-col gap-3">
+        <!-- 1. 관리자 구글 계정 -->
+        <li class="flex items-center gap-3 p-3 bg-white/5 border border-white/10 rounded-xl hover:bg-primary/20 hover:border-primary/40 cursor-pointer transition-all"
+            data-name="골든관리자" data-email="admin@goldencrunch.com" data-role="admin">
+          <div class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-on-secondary font-bold">A</div>
+          <div class="text-left">
+            <p class="font-label-bold text-sm text-on-surface">골든관리자 (Admin)</p>
+            <p class="font-body-md text-xs text-on-surface-variant">admin@goldencrunch.com</p>
+          </div>
+        </li>
+        <!-- 2. 일반 사용자 구글 계정 -->
+        <li class="flex items-center gap-3 p-3 bg-white/5 border border-white/10 rounded-xl hover:bg-primary/20 hover:border-primary/40 cursor-pointer transition-all"
+            data-name="허서영" data-email="seoyoung@gmail.com" data-role="user">
+          <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary font-bold">H</div>
+          <div class="text-left">
+            <p class="font-label-bold text-sm text-on-surface">허서영 (User)</p>
+            <p class="font-body-md text-xs text-on-surface-variant">seoyoung@gmail.com</p>
+          </div>
+        </li>
+      </ul>
+
+      <p class="font-body-md text-[10px] text-on-surface-variant/40 leading-relaxed">
+        보안 및 안전을 위해 모의 로그인 시뮬레이터로 제공됩니다. 계정 클릭 시 간편 가입 및 로그인이 안전하게 수행됩니다.
+      </p>
+    </div>
+  </div>
+
+  <!-- 커스텀 로직 스크립트 연동 -->
+  <script src="app.js"></script>
+</body>
+</html>

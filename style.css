@@ -1,0 +1,298 @@
+/* 
+  =========================================
+  골든 크런치 (Golden Crunch) 프리미엄 스타일시트
+  브랜드 컨셉: Crisp & Ember (바삭함과 열정)
+  제작 목적: 초보자를 위한 상세 한글 주석 포함
+  =========================================
+*/
+
+/* 1. 디자인 시스템 토큰 정의 (CSS Variables) */
+:root {
+  /* 중립 색상 (어둡고 차분한 분위기) */
+  --bg-base: #121414;                 /* 기본 배경색 (Deep Charcoal) */
+  --surface-low: #1a1c1c;             /* 1단계 높이의 카드/컨테이너 배경 */
+  --surface-medium: #1e2020;          /* 2단계 높이의 컨테이너 배경 */
+  --surface-high: #282a2b;            /* 3단계 높이의 컨테이너 배경 */
+  --surface-highest: #333535;         /* 가장 밝은 대비의 컨테이너 배경 */
+  
+  /* 브랜드 핵심 색상 */
+  --color-primary: #ff4d00;           /* 바삭하고 뜨거운 느낌의 오렌지 레드 (Crunchy Orange-Red) */
+  --color-primary-rgb: 255, 77, 0;    /* 알파 채널 조절용 RGB 값 */
+  --color-secondary: #feb700;         /* 꿀처럼 빛나는 허니 골드 (Honey Gold) */
+  --color-secondary-rgb: 254, 183, 0; /* 알파 채널 조절용 RGB 값 */
+  
+  /* 텍스트 색상 */
+  --text-primary: #e2e2e2;            /* 본문 텍스트 (Off-white) */
+  --text-muted: #e6beb2;              /* 덜 중요한 보조 텍스트 (연한 베이지 브라운) */
+  --text-inverse: #121414;            /* 밝은 버튼 내부 등의 어두운 텍스트 */
+
+  /* 테두리 및 그림자 */
+  --border-subtle: rgba(173, 137, 126, 0.15); /* 미세한 테두리 선 색상 */
+  
+  /* 폰트 패밀리 선언 */
+  --font-headline: 'Syne', sans-serif;
+  --font-body: 'Hanken Grotesk', sans-serif;
+}
+
+/* 2. 전역 스타일링 및 초기화 */
+html {
+  scroll-behavior: smooth; /* 내부 링크 클릭 시 부드러운 스크롤 이동 */
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+}
+
+/* 스크롤바 숨김 처리 (Stitch 디자인 적용) */
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* 3. 프리미엄 비주얼 효과 */
+
+/* 배경 미세 노이즈/그레인(Grain) 효과 */
+.bg-grain {
+  position: relative;
+}
+.bg-grain::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  width: 100%; height: 100%;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 0);
+  background-size: 24px 24px;
+  opacity: 0.15;
+  pointer-events: none; /* 클릭 방해 금지 */
+  z-index: 1;
+}
+
+/* 프리미엄 주황색 버튼의 화사한 네온 광채 (Glow Effect) */
+.btn-premium-glow {
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 0 20px rgba(var(--color-primary-rgb), 0.2);
+}
+.btn-premium-glow:hover {
+  transform: translateY(-2px); /* 호버 시 살짝 위로 이동 */
+  box-shadow: 0 0 30px rgba(var(--color-primary-rgb), 0.5), 0 0 10px rgba(var(--color-primary-rgb), 0.3);
+}
+.btn-premium-glow:active {
+  transform: translateY(1px); /* 클릭 시 살짝 내려앉음 */
+}
+
+/* 골드 라인 버튼 효과 */
+.btn-gold-outline {
+  border: 2px solid var(--color-secondary);
+  color: var(--color-secondary);
+  background: transparent;
+  transition: all 0.3s ease;
+}
+.btn-gold-outline:hover {
+  background: rgba(var(--color-secondary-rgb), 0.1);
+  box-shadow: 0 0 15px rgba(var(--color-secondary-rgb), 0.2);
+}
+
+/* 글래스모피즘 (Glassmorphic) 카드 스타일 */
+.glass-card {
+  background: rgba(30, 32, 32, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.glass-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(var(--color-primary-rgb), 0.3);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* 4. 애니메이션 효과 (Transitions & Keyframes) */
+
+/* 탭 전환 시 자연스럽게 페이드인되는 애니메이션 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tab-content {
+  display: none; /* 기본적으로 모든 탭 콘텐츠는 숨김 */
+}
+.tab-content.active {
+  display: block; /* 활성화된 탭만 노출 */
+  animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 스크롤 시 서서히 나타나는 효과 (Scroll Reveal) */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-on-scroll.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 5. 컴포넌트 세부 스타일링 */
+
+/* 별점(Star Rating) 애니메이션 및 컬러 */
+.star-rating .star {
+  color: #333535; /* 빈 별 색상 */
+  transition: color 0.2s ease;
+}
+.star-rating .star.fill {
+  color: var(--color-secondary); /* 채워진 별 색상 (골드) */
+  text-shadow: 0 0 8px rgba(var(--color-secondary-rgb), 0.4);
+}
+
+/* 커스텀 폼 컨트롤 (후기 작성용) */
+.input-premium {
+  background-color: rgba(18, 20, 20, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+  border-radius: 8px;
+  padding: 12px 16px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+.input-premium:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 10px rgba(var(--color-primary-rgb), 0.15);
+}
+
+/* 장바구니 슬라이드 모달 */
+.cart-drawer {
+  position: fixed;
+  top: 0; right: -450px;
+  width: 100%; max-width: 420px; height: 100vh;
+  background-color: var(--surface-low);
+  border-left: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+  z-index: 100;
+  transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+}
+.cart-drawer.open {
+  right: 0;
+}
+.cart-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 99;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+.cart-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* =========================================
+   [추가] 로그인 모달 및 관리자 기능 전용 스타일
+   ========================================= */
+
+/* 로그인 모달 오버레이 및 팝업 컨테이너 */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 200;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.4s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.modal-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.modal-container {
+  background-color: var(--surface-low);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  width: 90%; max-width: 440px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  transform: scale(0.9);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+.modal-overlay.open .modal-container {
+  transform: scale(1);
+}
+
+/* 구글 간편로그인 연동 버튼 브랜드 디자인 */
+.btn-google-login {
+  background-color: #ffffff;
+  color: #1f2124;
+  border-radius: 8px;
+  font-weight: 700;
+  font-family: var(--font-body);
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 52px;
+}
+.btn-google-login:hover {
+  background-color: #f5f5f5;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  transform: translateY(-1px);
+}
+.btn-google-login:active {
+  transform: translateY(1px);
+}
+
+/* 관리자 대시보드 데이터 테이블 스타일 */
+.admin-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  background-color: var(--surface-low);
+}
+.admin-table th {
+  background: linear-gradient(180deg, var(--surface-high), var(--surface-medium));
+  color: var(--color-secondary);
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 16px 20px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.admin-table td {
+  padding: 16px 20px;
+  color: var(--text-primary);
+  font-size: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  transition: background-color 0.2s ease;
+}
+.admin-table tr:last-child td {
+  border-bottom: none;
+}
+.admin-table tr:hover td {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+/* 구글 로그인 팝업 시뮬레이터 전용 */
+.google-sim-popup {
+  background: radial-gradient(circle at top right, #34a85320, #4285f410);
+}
